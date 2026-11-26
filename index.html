@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover the best AI tools for writing, images, video, research and productivity.">
+<title>AI Tools Hub | Discover Smarter AI Tools</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #080d1b;
+  --panel: #111a2d;
+  --border: #25314a;
+  --text: #f4f6ff;
+  --muted: #a4afc5;
+  --accent: #8b7cff;
+  --blue: #627fff;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+
+header {
+  border-bottom: 1px solid var(--border);
+  background: #0b1222;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: #a99cff;
+}
+
+nav a, footer a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
+}
+
+nav a:hover, footer a:hover {
+  color: white;
+}
+
+.hero {
+  text-align: center;
+  padding: 90px 10px 65px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 7px 15px;
+  border: 1px solid #403d77;
+  background: #191a3c;
+  color: #b9afff;
+  border-radius: 30px;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 6vw, 58px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.gradient {
+  background: linear-gradient(90deg,#9b8aff,#64a5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 620px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.search {
+  display: flex;
+  max-width: 660px;
+  margin: 32px auto 0;
+  gap: 10px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 17px;
+  background: #141d31;
+  border: 1px solid #34415e;
+  border-radius: 10px;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.search input:focus {
+  border-color: var(--accent);
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.search button, .visit {
+  background: linear-gradient(100deg,#7666ec,#537ff2);
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px 23px;
+  font-weight: bold;
+}
+
+section {
+  padding: 32px 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 23px;
+}
+
+.section-heading h2 {
+  font-size: 27px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+.category {
+  background: #151e32;
+  border: 1px solid var(--border);
+  color: #bdc7db;
+  border-radius: 30px;
+  padding: 10px 19px;
+  font-size: 14px;
+}
+
+.category.active, .category:hover {
+  background: #685be1;
+  color: white;
+  border-color: #685be1;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 23px;
+}
+
+select {
+  background: #151e32;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 11px 14px;
+  border-radius: 8px;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.tool-card {
+  background: linear-gradient(145deg,#151f35,#101829);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 23px;
+  transition: .25s;
+}
+
+.tool-card:hover {
+  transform: translateY(-5px);
+  border-color: #8172ef;
+  box-shadow: 0 12px 35px #0005;
+}
+
+.tool-icon {
+  width: 53px;
+  height: 53px;
+  display: grid;
+  place-items: center;
+  background: #242748;
+  border-radius: 13px;
+  font-size: 28px;
+  margin-bottom: 17px;
+}
+
+.tool-card h3 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.tool-card p {
+  color: var(--muted);
+  font-size: 14px;
+  min-height: 47px;
+  margin: 13px 0;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: #b6c1d6;
+}
+
+.price {
+  color: #86e5ae;
+}
+
+.visit {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  margin-top: 17px;
+  padding: 11px;
+}
+
+.visit:hover {
+  opacity: .85;
+}
+
+.empty {
+  grid-column: 1/-1;
+  padding: 35px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.info {
+  background: #111a2d;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 30px;
+  text-align: center;
+  margin-top: 30px;
+}
+
+.info p {
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+footer {
+  margin-top: 65px;
+  border-top: 1px solid var(--border);
+  padding: 32px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer p {
+  margin-top: 12px;
+}
+
+@media(max-width:800px) {
+  .tools-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:550px) {
+  nav {
+    padding: 15px 0;
+    flex-direction: column;
+  }
+
+  nav a {
+    margin: 0 7px;
+  }
+
+  .hero {
+    padding: 60px 5px 40px;
+  }
+
+  .search {
+    flex-direction: column;
+  }
+
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">✦ AI Tools Hub</a>
+      <div>
+        <a href="#">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#tools">Explore</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="container">
+
+<section class="hero">
+  <span class="tag">✦ Your AI discovery platform</span>
+
+  <h1>
+    Discover the Best<br>
+    <span class="gradient">AI Tools for You</span>
+  </h1>
+
+  <p>
+    Explore powerful AI tools to write smarter,
+    create beautiful images, edit videos and
+    boost your productivity.
+  </p>
+
+  <div class="search">
+    <input id="searchInput"
+      type="search"
+      placeholder="Search AI tools..."
+      aria-label="Search AI tools">
+    <button id="searchButton">Search Tools</button>
+  </div>
+</section>
+
+<section id="categories">
+  <div class="section-heading">
+    <h2>Explore Categories</h2>
+    <p>Find the right tool for your needs</p>
+  </div>
+  <div class="categories" id="categoryButtons"></div>
+</section>
+
+<section id="tools">
+  <div class="section-heading">
+    <h2>Popular AI Tools</h2>
+    <p id="resultCount">Discover useful AI platforms</p>
+  </div>
+
+  <div class="filters">
+    <select id="priceFilter" aria-label="Filter pricing">
+      <option value="all">All pricing</option>
+      <option value="free">Free plan available</option>
+      <option value="paid">Paid only</option>
+    </select>
+
+    <select id="sortFilter" aria-label="Sort tools">
+      <option value="default">Featured</option>
+      <option value="name">Name A-Z</option>
+    </select>
+  </div>
+
+  <div class="tools-grid" id="toolsGrid"></div>
+</section>
+
+<section class="info">
+  <h2>Find the Right AI Tool</h2>
+  <p>
+    Explore different AI platforms, compare their
+    features and visit their official websites.
+    Always check each provider's current pricing.
+  </p>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="container">
+    <strong class="logo">✦ AI Tools Hub</strong>
+    <p>Discover smarter tools. Create better things.</p>
+    <p>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </p>
+    <p>
+      Independent AI tools directory. Not affiliated
+      with the listed providers.
+    </p>
+    <p>© 2026 AI Tools Hub. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+const tools = [
+  {
+    name:"ChatGPT",
+    icon:"🤖",
+    category:"Writing",
+    pricing:"free",
+    description:"AI assistant for writing, learning and creative ideas.",
+    url:"https://chatgpt.com/"
+  },
+  {
+    name:"Claude",
+    icon:"🧠",
+    category:"Writing",
+    pricing:"free",
+    description:"AI assistant for writing, reasoning and research.",
+    url:"https://claude.ai/"
+  },
+  {
+    name:"Grammarly",
+    icon:"✍️",
+    category:"Writing",
+    pricing:"free",
+    description:"Improve grammar, spelling and writing clarity.",
+    url:"https://www.grammarly.com/"
+  },
+  {
+    name:"Canva",
+    icon:"🎨",
+    category:"Image",
+    pricing:"free",
+    description:"Design graphics, presentations and visual content.",
+    url:"https://www.canva.com/"
+  },
+  {
+    name:"Adobe Firefly",
+    icon:"🖼️",
+    category:"Image",
+    pricing:"free",
+    description:"Explore AI image generation and editing.",
+    url:"https://firefly.adobe.com/"
+  },
+  {
+    name:"Leonardo AI",
+    icon:"🌄",
+    category:"Image",
+    pricing:"free",
+    description:"Create AI-generated images and visual artwork.",
+    url:"https://leonardo.ai/"
+  },
+  {
+    name:"CapCut",
+    icon:"🎬",
+    category:"Video",
+    pricing:"free",
+    description:"Edit videos with creative editing features.",
+    url:"https://www.capcut.com/"
+  },
+  {
+    name:"ElevenLabs",
+    icon:"🎙️",
+    category:"Audio",
+    pricing:"free",
+    description:"Explore AI voice and audio generation.",
+    url:"https://elevenlabs.io/"
+  },
+  {
+    name:"Perplexity",
+    icon:"🔎",
+    category:"Research",
+    pricing:"free",
+    description:"AI-powered search and research assistant.",
+    url:"https://www.perplexity.ai/"
+  },
+  {
+    name:"Google Gemini",
+    icon:"✨",
+    category:"Writing",
+    pricing:"free",
+    description:"Google AI assistant for everyday tasks.",
+    url:"https://gemini.google.com/"
+  },
+  {
+    name:"Notion",
+    icon:"📝",
+    category:"Productivity",
+    pricing:"free",
+    description:"Organize notes, tasks and projects.",
+    url:"https://www.notion.so/"
+  },
+  {
+    name:"Remove.bg",
+    icon:"✂️",
+    category:"Image",
+    pricing:"free",
+    description:"Remove backgrounds from your images.",
+    url:"https://www.remove.bg/"
+  }
+];
+
+const categories = [
+  "All","Writing","Image","Video",
+  "Audio","Research","Productivity"
+];
+
+let selectedCategory = "All";
+
+const grid = document.getElementById("toolsGrid");
+const searchInput = document.getElementById("searchInput");
+const priceFilter = document.getElementById("priceFilter");
+const sortFilter = document.getElementById("sortFilter");
+const categoryButtons = document.getElementById("categoryButtons");
+
+function showCategories() {
+  categoryButtons.innerHTML = categories.map(category => `
+    <button class="category ${
+      category === selectedCategory ? "active" : ""
+    }" data-category="${category}">
+      ${category}
+    </button>
+  `).join("");
+}
+
+function showTools() {
+  const query = searchInput.value.toLowerCase().trim();
+
+  let results = tools.filter(tool => {
+    const matchesSearch =
+      tool.name.toLowerCase().includes(query) ||
+      tool.description.toLowerCase().includes(query) ||
+      tool.category.toLowerCase().includes(query);
+
+    const matchesCategory =
+      selectedCategory === "All" ||
+      tool.category === selectedCategory;
+
+    const matchesPrice =
+      priceFilter.value === "all" ||
+      (priceFilter.value === "free" && tool.pricing === "free") ||
+      (priceFilter.value === "paid" && tool.pricing === "paid");
+
+    return matchesSearch && matchesCategory && matchesPrice;
+  });
+
+  if (sortFilter.value === "name") {
+    results.sort((a,b) => a.name.localeCompare(b.name));
+  }
+
+  document.getElementById("resultCount").textContent =
+    results.length + " tools found";
+
+  if (results.length === 0) {
+    grid.innerHTML = '<div class="empty">No tools found. Try another search.</div>';
+    return;
+  }
+
+  grid.innerHTML = results.map(tool => `
+    <article class="tool-card">
+      <div class="tool-icon">${tool.icon}</div>
+      <h3>${tool.name}</h3>
+      <div class="meta">
+        <span>${tool.category}</span>
+        <span class="price">Free plan available</span>
+      </div>
+      <p>${tool.description}</p>
+      <a class="visit"
+        href="${tool.url}"
+        target="_blank"
+        rel="noopener noreferrer">
+        Visit Official Website ↗
+      </a>
+    </article>
+  `).join("");
+}
+
+categoryButtons.addEventListener("click", event => {
+  const button = event.target.closest("[data-category]");
+  if (!button) return;
+
+  selectedCategory = button.dataset.category;
+  showCategories();
+  showTools();
+});
+
+searchInput.addEventListener("input", showTools);
+document.getElementById("searchButton")
+  .addEventListener("click", showTools);
+
+priceFilter.addEventListener("change", showTools);
+sortFilter.addEventListener("change", showTools);
+
+showCategories();
+showTools();
+</script>
+
+</body>
+</html>
